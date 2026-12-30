@@ -13,7 +13,9 @@ const mediaUrl=(userId: string,img: string) =>
 
   <Navbar/>
 
+
   <div class="feed">
+    THATS ALL FOLKS (for now)
     <div class="post-card">
       <div class="post-card__header">
 

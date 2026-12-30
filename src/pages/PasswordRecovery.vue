@@ -13,7 +13,9 @@ const user = ref<AuthenticationLoginRequestDto>({
 const errorMessage = ref('')
 
 async function handleSubmit(){
-  try{}
+  try{
+    // TODO: add service for password recovery
+  }
   catch(error){
    console.error('error occurred: ',error.message);
     if(error.response?.status>= 500 && error.response?.status< 600)

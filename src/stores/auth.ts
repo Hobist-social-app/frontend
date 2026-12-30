@@ -32,7 +32,7 @@ export const useAuthStore = defineStore('auth',{
     },
 
     actions: {
-        async login(credentials: LoginRequest): Promise<void> {
+        async login(credentials: LoginRequest): Promise<void> {await axios.post<Response>(`${URL}/login`,credentials)
             const {data} = await axios.post<Response>(`${URL}/login`,credentials)
             this.token=data.token
             localStorage.setItem('token',data.token)
