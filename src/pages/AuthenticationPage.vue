@@ -6,7 +6,7 @@ import {useAuthStore} from '@/stores/auth'
 
 const auth=useAuthStore()
 
-const user=ref({//M.G: ref is needed because types don't exist in runtime only compile time. so ref creates object that exist in runtime
+const user=ref({
   identifier:'',
   password:''
 })

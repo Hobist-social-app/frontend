@@ -107,6 +107,9 @@ function ArePasswordRequirementsMet(password: string,confirmPassword: string): s
 
       <button type="submit" class="button" value="signup">Sign In</button>
     </form>
+    <p class="mt-3 text-center text-xs leading-relaxed opacity-75">
+      After signing up, check your inbox for a link to verify your email address.
+    </p>
     <hr>
 
     <div class="noAcc">
