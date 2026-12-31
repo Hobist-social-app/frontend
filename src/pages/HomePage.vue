@@ -15,7 +15,8 @@ const mediaUrl=(userId: string,img: string) =>
 
 
   <div class="feed">
-    THATS ALL FOLKS (for now)
+    THATS ALL FOLKS (for now) <br>
+    Current features: sign in, log in, email verification, password reset.
     <div class="post-card">
       <div class="post-card__header">
 
