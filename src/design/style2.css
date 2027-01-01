@@ -1,15 +1,6 @@
 @import "tailwindcss";
 
-/* Shared application layout: mirrors the authentication screens' slate, emerald,
-   and indigo visual language while leaving authentication page components alone. */
 @layer base {
-  body:has(#navbar) {
-    @apply block min-h-screen bg-slate-100 px-0 py-0 font-sans text-slate-900;
-    background-image:
-      radial-gradient(circle at 8% 12%, rgb(100 102 241 / 0.14), transparent 30rem),
-      radial-gradient(circle at 92% 88%, rgb(16 185 129 / 0.12), transparent 28rem);
-  }
-
   body:has(#navbar) *,
   body:has(#navbar) *::before,
   body:has(#navbar) *::after {
@@ -29,49 +20,34 @@
 
 @layer components {
   #navbar {
-    @apply fixed inset-y-0 left-0 z-20 flex w-20 flex-col items-center border-r border-white/60 bg-slate-950/90 px-3 py-6 text-slate-100 shadow-2xl shadow-slate-950/20 backdrop-blur;
+    @apply fixed inset-y-0 left-0 z-20 w-20 border-r px-1 py-4;
+    border-color: #3b4a42;
+    background: linear-gradient(145deg, #25332d, #202c26);
   }
 
   .navTable {
-    @apply m-0 flex h-full w-full list-none flex-col items-center gap-3 p-0;
+    @apply m-0 flex h-full list-none flex-col gap-1 overflow-y-auto p-0;
   }
 
-  #navbar li {
-    @apply w-full;
+  #navbar :is(a, button) {
+    @apply flex min-h-11 w-full cursor-pointer items-center justify-center whitespace-nowrap rounded-lg px-2 text-xs font-semibold;
+    color: #b8c8be;
   }
 
-  #navbar li a,
-  #navbar li .dropdown {
-    @apply flex min-h-12 w-full items-center justify-center gap-3 rounded-xl border border-transparent px-3 py-3 text-sm font-semibold text-slate-300 transition duration-150 hover:border-white/10 hover:bg-white/10 hover:text-white focus-visible:outline-4 focus-visible:outline-indigo-400/50 focus-visible:outline-offset-2;
+  #navbar :is(a, button):hover,
+  #navbar :is(a, button):focus-visible,
+  #navbar a[aria-current="page"] {
+    background: #304739;
+    color: #dcf4e3;
   }
 
-  #navbar li a:has(.profileNavImg) {
-    @apply mt-3;
+  #navbar :is(a, button):focus-visible {
+    outline: 2px solid #91d7ab;
+    outline-offset: -2px;
   }
 
-  #navbar li i {
-    @apply text-xl transition duration-150;
-  }
-
-  #navbar li span {
-    @apply pointer-events-none absolute left-full ml-4 hidden whitespace-nowrap rounded-lg border border-white/10 bg-slate-900 px-3 py-2 text-sm font-semibold text-white shadow-lg shadow-slate-950/30;
-  }
-
-  #navbar li:hover span,
-  #navbar li a:focus-visible span {
-    @apply block;
-  }
-
-  .profileNavImg {
-    @apply h-11 w-11 rounded-full border-2 border-emerald-400/70 object-cover shadow-md shadow-emerald-950/30;
-  }
-
-  .navElementImg {
-    @apply mt-auto;
-  }
-
-  .navElementImg + li {
-    @apply mt-2;
+  .navTable li:last-child {
+    margin-top: auto;
   }
 
   .feed {
@@ -122,40 +98,19 @@
 @media (max-width: 640px) {
   @layer components {
     #navbar {
-      @apply inset-x-0 bottom-0 top-auto h-18 w-full border-r-0 border-t border-white/10 px-2 py-2;
+      @apply inset-x-0 bottom-0 top-auto h-18 w-full border-r-0 border-t px-2 py-2;
     }
 
     .navTable {
-      @apply flex-row justify-between gap-1;
+      @apply flex-row items-center overflow-x-auto;
     }
 
-    #navbar li {
-      @apply flex-1;
+    .navTable li {
+      @apply flex-auto;
     }
 
-    #navbar li a,
-    #navbar li .dropdown {
-      @apply min-h-12 px-2 py-2;
-    }
-
-    #navbar li i {
-      @apply text-lg;
-    }
-
-    #navbar li span {
-      @apply hidden;
-    }
-
-    .navElementImg {
-      @apply mt-0;
-    }
-
-    .navElementImg + li {
-      @apply mt-0;
-    }
-
-    .profileNavImg {
-      @apply h-9 w-9;
+    .navTable li:last-child {
+      margin-top: 0;
     }
 
     .feed {

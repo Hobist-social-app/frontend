@@ -1,7 +1,12 @@
 <script setup lang="ts">
 import {ref} from 'vue'
+import axios from 'axios'
+import { useRoute } from 'vue-router'
+import { URL } from '@/api/config'
+import type { PasswordResetConfirmationDto } from '@/dto/authenticationDto/passwordResetConfirmationDto'
 import {router} from "@/router";
 
+const route = useRoute()
 const password = ref('')
 const confirmPassword = ref('')
 const errorMessage = ref('')
@@ -14,8 +19,14 @@ async function handleSubmit() {
     return
   }
 
-  // TODO: Call the password reset API when it is available.
+  const token = route.query.token
+  if (typeof token !== 'string' || !token.trim()) {
+    errorMessage.value = 'Open the password reset link in your email.'
+    return
+  }
 
+  const request: PasswordResetConfirmationDto = { token, newPassword: password.value }
+  await axios.post<void>(`${URL}/password-reset/reset`, request)
   await router.push('/')
 }
 </script>
